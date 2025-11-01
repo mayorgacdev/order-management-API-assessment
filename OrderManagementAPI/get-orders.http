@@ -1,0 +1,198 @@
+### Variables
+@baseUrl = https://localhost:50750
+@httpBaseUrl = http://localhost:50751
+
+###
+### ============================================
+### GET /api/orders - Valid Search Queries
+### ============================================
+
+### Test 1: Get All Orders - Default Pagination
+GET {{baseUrl}}/api/orders
+
+### Test 2: Get All Orders - Custom Pagination
+GET {{baseUrl}}/api/orders?PageNumber=1&PageSize=20
+
+### Test 3: Get Orders Filtered by Status - Initiated
+GET {{baseUrl}}/api/orders?Status=Initiated&PageNumber=1&PageSize=10
+
+### Test 4: Get Orders Filtered by Status - Processed
+GET {{baseUrl}}/api/orders?Status=Processed&PageNumber=1&PageSize=10
+
+### Test 5: Get Orders Filtered by Status - Finalized
+GET {{baseUrl}}/api/orders?Status=Finalized&PageNumber=1&PageSize=10
+
+### Test 6: Get Orders by OrderId
+GET {{baseUrl}}/api/orders?OrderId=1
+
+### Test 7: Get Orders Filtered by CustomerName (Partial Match)
+GET {{baseUrl}}/api/orders?CustomerName=John&PageNumber=1&PageSize=10
+
+### Test 8: Get Orders Filtered by Date Range - Single Day
+GET {{baseUrl}}/api/orders?OrderDateFrom=2024-01-15T00:00:00Z&OrderDateTo=2024-01-15T23:59:59Z&PageNumber=1&PageSize=10
+
+### Test 9: Get Orders Filtered by Date Range - Last Month
+GET {{baseUrl}}/api/orders?OrderDateFrom=2024-01-01T00:00:00Z&OrderDateTo=2024-01-31T23:59:59Z&PageNumber=1&PageSize=10
+
+### Test 10: Get Orders Filtered by Total Amount Range - Low Range
+GET {{baseUrl}}/api/orders?MinTotalAmount=100&MaxTotalAmount=1000&PageNumber=1&PageSize=10
+
+### Test 11: Get Orders Filtered by Total Amount Range - High Range
+GET {{baseUrl}}/api/orders?MinTotalAmount=1000&MaxTotalAmount=5000&PageNumber=1&PageSize=10
+
+### Test 12: Get Orders Filtered by Minimum Amount Only
+GET {{baseUrl}}/api/orders?MinTotalAmount=500&PageNumber=1&PageSize=10
+
+### Test 13: Get Orders Filtered by Maximum Amount Only
+GET {{baseUrl}}/api/orders?MaxTotalAmount=2000&PageNumber=1&PageSize=10
+
+### Test 14: Get Orders with Multiple Filters - Status and Amount Range
+GET {{baseUrl}}/api/orders?Status=Initiated&MinTotalAmount=500&MaxTotalAmount=2000&PageNumber=1&PageSize=5
+
+### Test 15: Get Orders with Multiple Filters - Status, Date Range, and Amount
+GET {{baseUrl}}/api/orders?Status=Processed&OrderDateFrom=2024-01-01T00:00:00Z&OrderDateTo=2024-01-31T23:59:59Z&MinTotalAmount=1000&PageNumber=1&PageSize=10
+
+### Test 16: Get Orders - First Page
+GET {{baseUrl}}/api/orders?PageNumber=1&PageSize=5
+
+### Test 17: Get Orders - Second Page
+GET {{baseUrl}}/api/orders?PageNumber=2&PageSize=5
+
+### Test 18: Get Orders - Third Page
+GET {{baseUrl}}/api/orders?PageNumber=3&PageSize=5
+
+### Test 19: Get Orders - Large Page Size (Max 100)
+GET {{baseUrl}}/api/orders?PageNumber=1&PageSize=100
+
+### Test 20: Get Orders - Small Page Size (1)
+GET {{baseUrl}}/api/orders?PageNumber=1&PageSize=1
+
+### Test 21: Get Orders with All Filters Combined
+GET {{baseUrl}}/api/orders?OrderId=1&CustomerName=John&Status=Initiated&OrderDateFrom=2024-01-01T00:00:00Z&OrderDateTo=2024-12-31T23:59:59Z&MinTotalAmount=100&MaxTotalAmount=5000&PageNumber=1&PageSize=10
+
+###
+### ============================================
+### GET /api/orders - Validation Error Cases
+### ============================================
+
+### Test 22: Invalid Page Number (Zero) - Should Fail Validation
+GET {{baseUrl}}/api/orders?PageNumber=0&PageSize=10
+
+### Test 23: Invalid Page Number (Negative) - Should Fail Validation
+GET {{baseUrl}}/api/orders?PageNumber=-1&PageSize=10
+
+### Test 24: Invalid Page Size (Zero) - Should Fail Validation
+GET {{baseUrl}}/api/orders?PageNumber=1&PageSize=0
+
+### Test 25: Invalid Page Size (Negative) - Should Fail Validation
+GET {{baseUrl}}/api/orders?PageNumber=1&PageSize=-5
+
+### Test 26: Page Size Exceeds Maximum (101) - Should Fail Validation
+GET {{baseUrl}}/api/orders?PageNumber=1&PageSize=101
+
+### Test 27: Page Size Exceeds Maximum (200) - Should Fail Validation
+GET {{baseUrl}}/api/orders?PageNumber=1&PageSize=200
+
+### Test 28: Page Number Too Large - Should Fail Validation
+GET {{baseUrl}}/api/orders?PageNumber=10001&PageSize=10
+
+### Test 29: Page Number Too Large (Beyond Limit) - Should Fail Validation
+GET {{baseUrl}}/api/orders?PageNumber=99999&PageSize=10
+
+### Test 30: Invalid Status - Should Fail Validation
+GET {{baseUrl}}/api/orders?Status=InvalidStatus&PageNumber=1&PageSize=10
+
+### Test 31: Invalid Status - Old Status Value (Pending) - Should Fail Validation
+GET {{baseUrl}}/api/orders?Status=Pending&PageNumber=1&PageSize=10
+
+### Test 32: Invalid Status - Old Status Value (Processing) - Should Fail Validation
+GET {{baseUrl}}/api/orders?Status=Processing&PageNumber=1&PageSize=10
+
+### Test 33: Invalid OrderId (Zero) - Should Fail Validation
+GET {{baseUrl}}/api/orders?OrderId=0
+
+### Test 34: Invalid OrderId (Negative) - Should Fail Validation
+GET {{baseUrl}}/api/orders?OrderId=-1
+
+### Test 35: Invalid OrderId (Large Negative) - Should Fail Validation
+GET {{baseUrl}}/api/orders?OrderId=-999
+
+### Test 36: OrderDateFrom in Future - Should Fail Validation
+GET {{baseUrl}}/api/orders?OrderDateFrom=2025-12-31T23:59:59Z&PageNumber=1&PageSize=10
+
+### Test 37: OrderDateFrom Far in Future - Should Fail Validation
+GET {{baseUrl}}/api/orders?OrderDateFrom=2030-01-01T00:00:00Z&PageNumber=1&PageSize=10
+
+### Test 38: OrderDateTo in Future - Should Fail Validation
+GET {{baseUrl}}/api/orders?OrderDateTo=2025-12-31T23:59:59Z&PageNumber=1&PageSize=10
+
+### Test 39: OrderDateTo Far in Future - Should Fail Validation
+GET {{baseUrl}}/api/orders?OrderDateTo=2030-01-01T00:00:00Z&PageNumber=1&PageSize=10
+
+### Test 40: Invalid Date Range (From > To) - Should Fail Validation
+GET {{baseUrl}}/api/orders?OrderDateFrom=2024-12-31T23:59:59Z&OrderDateTo=2024-01-01T00:00:00Z&PageNumber=1&PageSize=10
+
+### Test 41: Invalid Date Range (From Much Greater Than To) - Should Fail Validation
+GET {{baseUrl}}/api/orders?OrderDateFrom=2024-06-30T23:59:59Z&OrderDateTo=2024-01-01T00:00:00Z&PageNumber=1&PageSize=10
+
+### Test 42: Invalid Amount Range (Min > Max) - Should Fail Validation
+GET {{baseUrl}}/api/orders?MinTotalAmount=1000&MaxTotalAmount=500&PageNumber=1&PageSize=10
+
+### Test 43: Invalid Amount Range (Min Much Greater Than Max) - Should Fail Validation
+GET {{baseUrl}}/api/orders?MinTotalAmount=5000&MaxTotalAmount=100&PageNumber=1&PageSize=10
+
+### Test 44: Negative MinTotalAmount - Should Fail Validation
+GET {{baseUrl}}/api/orders?MinTotalAmount=-100&PageNumber=1&PageSize=10
+
+### Test 45: Negative MaxTotalAmount - Should Fail Validation
+GET {{baseUrl}}/api/orders?MaxTotalAmount=-50&PageNumber=1&PageSize=10
+
+### Test 46: Large Negative MinTotalAmount - Should Fail Validation
+GET {{baseUrl}}/api/orders?MinTotalAmount=-9999&PageNumber=1&PageSize=10
+
+### Test 47: Large Negative MaxTotalAmount - Should Fail Validation
+GET {{baseUrl}}/api/orders?MaxTotalAmount=-9999&PageNumber=1&PageSize=10
+
+### Test 48: CustomerName Too Long (>200 chars) - Should Fail Validation
+GET {{baseUrl}}/api/orders?CustomerName=Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat&PageNumber=1&PageSize=10
+
+### Test 49: Multiple Validation Errors - PageNumber and PageSize Invalid
+GET {{baseUrl}}/api/orders?PageNumber=0&PageSize=-1
+
+### Test 50: Multiple Validation Errors - Status, Date Range, and Amount Range Invalid
+GET {{baseUrl}}/api/orders?Status=Invalid&OrderDateFrom=2025-01-01T00:00:00Z&OrderDateTo=2024-01-01T00:00:00Z&MinTotalAmount=1000&MaxTotalAmount=500&PageNumber=1&PageSize=10
+
+###
+### ============================================
+### GET /api/orders - Edge Cases
+### ============================================
+
+### Test 51: Get Orders with No Filters - Empty Result Expected
+GET {{baseUrl}}/api/orders?Status=NonexistentStatus&PageNumber=1&PageSize=10
+
+### Test 52: Get Orders - Very Large Page Number (But Valid)
+GET {{baseUrl}}/api/orders?PageNumber=10000&PageSize=10
+
+### Test 53: Get Orders - Maximum Allowed Page Size
+GET {{baseUrl}}/api/orders?PageNumber=1&PageSize=100
+
+### Test 54: Get Orders - CustomerName with Special Characters (Should Work)
+GET {{baseUrl}}/api/orders?CustomerName=O'Brien&PageNumber=1&PageSize=10
+
+### Test 55: Get Orders - Date Range with Same From and To
+GET {{baseUrl}}/api/orders?OrderDateFrom=2024-01-15T10:30:00Z&OrderDateTo=2024-01-15T10:30:00Z&PageNumber=1&PageSize=10
+
+### Test 56: Get Orders - Amount Range with Same Min and Max
+GET {{baseUrl}}/api/orders?MinTotalAmount=1000&MaxTotalAmount=1000&PageNumber=1&PageSize=10
+
+###
+### ============================================
+### Using HTTP instead of HTTPS
+### ============================================
+
+### Test 57: Get All Orders via HTTP (if HTTPS fails)
+GET {{httpBaseUrl}}/api/orders
+
+### Test 58: Get Orders with Filters via HTTP
+GET {{httpBaseUrl}}/api/orders?Status=Initiated&PageNumber=1&PageSize=10
+

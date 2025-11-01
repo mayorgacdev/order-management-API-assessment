@@ -1,0 +1,309 @@
+### Variables
+@baseUrl = https://localhost:50750
+@httpBaseUrl = http://localhost:50751
+@contentType = application/json
+
+###
+### ============================================
+### POST /api/orders - Valid Test Cases
+### ============================================
+
+### Test 1: Create Order with Status "Initiated" - Valid Request
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "John Smith",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50,
+  "status": "Initiated"
+}
+
+### Test 2: Create Order with Status "Processed" - Valid Request
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Maria Garcia",
+  "orderDate": "2024-01-20T14:45:00Z",
+  "totalAmount": 3500.75,
+  "status": "Processed"
+}
+
+### Test 3: Create Order with Status "Finalized" - Valid Request
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Robert Johnson",
+  "orderDate": "2024-01-25T09:15:00Z",
+  "totalAmount": 890.25,
+  "status": "Finalized"
+}
+
+### Test 4: Create Order with Minimum Amount - Valid Request
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Alice Brown",
+  "orderDate": "2024-01-22T11:00:00Z",
+  "totalAmount": 10.01,
+  "status": "Initiated"
+}
+
+### Test 5: Create Order with Maximum Amount - Valid Request
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "David Wilson",
+  "orderDate": "2024-01-23T16:20:00Z",
+  "totalAmount": 1000000.00,
+  "status": "Processed"
+}
+
+### Test 6: Create Order with Long Customer Name - Valid Request
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Christopher Alexander Martinez Rodriguez",
+  "orderDate": "2024-01-24T12:30:00Z",
+  "totalAmount": 2450.00,
+  "status": "Finalized"
+}
+
+###
+### ============================================
+### POST /api/orders - Validation Error Cases
+### ============================================
+
+### Test 7: Empty CustomerName - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50,
+  "status": "Initiated"
+}
+
+### Test 8: Missing CustomerName - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50,
+  "status": "Initiated"
+}
+
+### Test 9: CustomerName Too Long (>200 chars) - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50,
+  "status": "Initiated"
+}
+
+### Test 10: CustomerName with Invalid Characters (Numbers) - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "John123 Smith",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50,
+  "status": "Initiated"
+}
+
+### Test 11: CustomerName with Special Characters - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "John@Smith#123",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50,
+  "status": "Initiated"
+}
+
+### Test 12: OrderDate in Future - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2025-12-31T23:59:59Z",
+  "totalAmount": 1250.50,
+  "status": "Initiated"
+}
+
+### Test 13: OrderDate Too Old (>10 years) - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2010-01-01T00:00:00Z",
+  "totalAmount": 1250.50,
+  "status": "Initiated"
+}
+
+### Test 14: Missing OrderDate - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "totalAmount": 1250.50,
+  "status": "Initiated"
+}
+
+### Test 15: TotalAmount Zero - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 0,
+  "status": "Initiated"
+}
+
+### Test 16: TotalAmount Negative - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": -100.50,
+  "status": "Initiated"
+}
+
+### Test 17: TotalAmount Exceeds Maximum (1,000,000) - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1000001.00,
+  "status": "Initiated"
+}
+
+### Test 18: Missing TotalAmount - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "status": "Initiated"
+}
+
+### Test 19: Invalid Status - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50,
+  "status": "InvalidStatus"
+}
+
+### Test 20: Empty Status - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50,
+  "status": ""
+}
+
+### Test 21: Missing Status - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50
+}
+
+### Test 22: Status with Old Values (Should Fail) - Pending
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50,
+  "status": "Pending"
+}
+
+### Test 23: Status with Old Values (Should Fail) - Processing
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Jane Doe",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 1250.50,
+  "status": "Processing"
+}
+
+###
+### ============================================
+### POST /api/orders - Multiple Validation Errors
+### ============================================
+
+### Test 24: Multiple Validation Errors - Should Return All Errors
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "",
+  "orderDate": "2025-12-31T23:59:59Z",
+  "totalAmount": -100,
+  "status": "Invalid"
+}
+
+### Test 25: Empty Request Body - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+}
+
+### Test 26: Null Request Body - Should Fail Validation
+POST {{baseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+null
+
+###
+### ============================================
+### Using HTTP instead of HTTPS
+### ============================================
+
+### Test 27: Create Order via HTTP (if HTTPS fails)
+POST {{httpBaseUrl}}/api/orders
+Content-Type: {{contentType}}
+
+{
+  "customerName": "Test Customer",
+  "orderDate": "2024-01-15T10:30:00Z",
+  "totalAmount": 999.99,
+  "status": "Initiated"
+}
+

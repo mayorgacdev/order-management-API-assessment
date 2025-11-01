@@ -1,0 +1,66 @@
+### Variables
+@baseUrl = https://localhost:50750
+@httpBaseUrl = http://localhost:50751
+
+###
+### ============================================
+### GET /api/orders/{id} - Valid Test Cases
+### ============================================
+
+### Test 1: Get Order by ID - Valid (ID = 1)
+GET {{baseUrl}}/api/orders/1
+
+### Test 2: Get Order by ID - Valid (ID = 2)
+GET {{baseUrl}}/api/orders/2
+
+### Test 3: Get Order by ID - Valid (ID = 5)
+GET {{baseUrl}}/api/orders/5
+
+### Test 4: Get Order by ID - Valid (ID = 10)
+GET {{baseUrl}}/api/orders/10
+
+### Test 5: Get Order by ID - Valid (Minimum ID)
+GET {{baseUrl}}/api/orders/1
+
+###
+### ============================================
+### GET /api/orders/{id} - Not Found Cases
+### ============================================
+
+### Test 6: Get Order by ID - Not Found (Large ID)
+GET {{baseUrl}}/api/orders/99999
+
+### Test 7: Get Order by ID - Not Found (Very Large ID)
+GET {{baseUrl}}/api/orders/999999
+
+### Test 8: Get Order by ID - Not Found (ID that doesn't exist)
+GET {{baseUrl}}/api/orders/1000
+
+###
+### ============================================
+### GET /api/orders/{id} - Validation Error Cases
+### ============================================
+
+### Test 9: Invalid Order ID (Zero) - Should Fail Validation
+GET {{baseUrl}}/api/orders/0
+
+### Test 10: Invalid Order ID (Negative) - Should Fail Validation
+GET {{baseUrl}}/api/orders/-1
+
+### Test 11: Invalid Order ID (Large Negative) - Should Fail Validation
+GET {{baseUrl}}/api/orders/-999
+
+### Test 12: Invalid Order ID (Non-Numeric) - Should Return 404
+GET {{baseUrl}}/api/orders/abc
+
+### Test 13: Invalid Order ID (Special Characters) - Should Return 404
+GET {{baseUrl}}/api/orders/!@#
+
+###
+### ============================================
+### Using HTTP instead of HTTPS
+### ============================================
+
+### Test 14: Get Order by ID via HTTP (if HTTPS fails)
+GET {{httpBaseUrl}}/api/orders/1
+
